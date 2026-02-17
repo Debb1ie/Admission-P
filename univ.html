@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUP – Polytechnic University of the Philippines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon:#800000; --maroon-dark:#5a0000; --maroon-mid:#6e0000;
+  --gold:#FDB813; --gold-dark:#d4960c;
+  --white:#ffffff; --off:#f7f7f7; --light:#f0f0f0;
+  --border:#e0e0e0; --text:#222222; --muted:#666666; --light-txt:#999999;
+  --success:#2e7d32; --danger:#c62828; --info:#1565c0;
+  --shadow:0 2px 8px rgba(0,0,0,0.08); --shadow-md:0 4px 16px rgba(0,0,0,0.12);
+  --r:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Open Sans',sans-serif;background:var(--white);color:var(--text);font-size:14px;line-height:1.6;}
+
+/* UTILITY BAR */
+.util-bar{background:var(--maroon-dark);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+.util-inner a,.util-inner span{color:rgba(255,255,255,0.7);font-size:11.5px;text-decoration:none;display:flex;align-items:center;gap:5px;}
+.util-links{display:flex;gap:16px;}
+.util-inner a:hover{color:var(--gold);}
+
+/* SITE HEADER */
+.site-header{background:var(--white);border-bottom:3px solid var(--maroon);box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:200;}
+.hd-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.hd-brand{display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer;text-decoration:none;}
+.seal-circle{width:60px;height:60px;border-radius:50%;background:var(--maroon);border:3px solid var(--gold);box-shadow:0 0 0 2px var(--maroon);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.seal-circle span{font-family:'Merriweather',serif;font-size:17px;font-weight:900;color:var(--gold);}
+.brand-txt .bn{font-family:'Merriweather',serif;font-size:14px;font-weight:700;color:var(--maroon);line-height:1.25;}
+.brand-txt .bs{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.4px;}
+.hd-tagline{font-family:'Merriweather',serif;font-size:12px;color:var(--maroon);font-style:italic;text-align:right;line-height:1.5;}
+.hd-tagline small{display:block;font-family:'Open Sans',sans-serif;font-size:10px;color:var(--muted);font-style:normal;margin-top:2px;}
+
+/* USER BAR IN HEADER */
+.user-bar{display:flex;align-items:center;gap:10px;}
+.user-pill{display:flex;align-items:center;gap:10px;background:var(--off);border:1px solid var(--border);border-radius:var(--r);padding:6px 14px;}
+.uav{width:32px;height:32px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gold);flex-shrink:0;}
+.uname{font-size:13px;font-weight:600;color:var(--text);}
+.urole{font-size:11px;color:var(--muted);}
+.btn-lo{background:var(--maroon);color:white;border:none;padding:7px 14px;border-radius:var(--r);font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s;display:flex;align-items:center;gap:6px;}
+.btn-lo:hover{background:var(--maroon-dark);}
+
+/* MAIN NAV */
+.main-nav{background:var(--maroon);border-bottom:4px solid var(--gold);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;}
+.nav-item{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:none;font-family:'Open Sans',sans-serif;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;letter-spacing:.2px;margin-bottom:-4px;}
+.nav-item:hover{color:var(--gold);background:rgba(0,0,0,.15);}
+.nav-item.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(0,0,0,.2);}
+
+/* PAGE */
+.page-wrap{max-width:1200px;margin:0 auto;padding:28px 24px;}
+.pg-head{border-left:4px solid var(--maroon);padding:12px 18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--off);border-radius:0 var(--r) var(--r) 0;}
+.pg-head h1{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:var(--maroon);}
+.pg-crumb{font-size:12px;color:var(--muted);margin-top:3px;}
+.pg-crumb span{color:var(--maroon);}
+
+/* LANDING */
+#landing{min-height:100vh;background:var(--white);}
+
+/* HERO */
+.hero-section{background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon) 55%,#8a0000 100%);position:relative;overflow:hidden;}
+.hero-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-gold-bar{height:4px;background:var(--gold);}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;min-height:440px;}
+.hero-left{flex:1;padding:52px 40px 52px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;}
+.hero-eye{display:inline-flex;align-items:center;gap:8px;background:rgba(253,184,19,.15);border:1px solid rgba(253,184,19,.35);color:var(--gold);border-radius:2px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;width:fit-content;}
+.hero-title{font-family:'Merriweather',serif;font-size:clamp(26px,4vw,42px);font-weight:900;color:white;line-height:1.2;margin-bottom:14px;}
+.hero-title .gold-t{color:var(--gold);}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.7);max-width:440px;line-height:1.8;margin-bottom:32px;}
+.hero-stats{display:flex;gap:28px;}
+.hs-item .hn{font-family:'Merriweather',serif;font-size:26px;font-weight:900;color:var(--gold);line-height:1;}
+.hs-item .hl{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+
+.hero-right{width:340px;flex-shrink:0;background:rgba(0,0,0,.22);border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px;position:relative;z-index:1;}
+.hero-right h3{font-family:'Merriweather',serif;font-size:15px;font-weight:700;color:white;text-align:center;margin-bottom:20px;}
+.portal-btn{width:100%;display:flex;align-items:center;gap:12px;background:white;border:none;border-radius:var(--r);padding:13px 16px;cursor:pointer;text-align:left;transition:all .2s;margin-bottom:10px;}
+.portal-btn:hover{background:var(--off);transform:translateX(4px);}
+.portal-btn:last-child{margin-bottom:0;}
+.pb-icon{width:38px;height:38px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.pb-icon.s{background:rgba(128,0,0,.1);}
+.pb-icon.e{background:rgba(21,101,192,.1);}
+.pb-icon.a{background:rgba(253,184,19,.15);}
+.pb-txt .pt{font-size:13px;font-weight:700;color:var(--maroon);}
+.pb-txt .ps{font-size:11px;color:var(--muted);font-weight:400;display:block;}
+.pb-arr{margin-left:auto;color:var(--maroon);font-size:16px;}
+
+/* GOLD STRIP */
+.gold-strip{background:var(--gold);padding:10px 0;}
+.gs-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+.gs-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--maroon-dark);text-transform:uppercase;letter-spacing:.4px;}
+
+/* LANDING BODY */
+.lbody{background:var(--white);}
+.lsection{max-width:1200px;margin:0 auto;padding:44px 24px;}
+.ls-title{font-family:'Merriweather',serif;font-size:20px;font-weight:700;color:var(--maroon);border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+
+/* PORTAL FEATURE CARDS */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pf-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .25s;}
+.pf-card:hover{box-shadow:var(--shadow-md);border-color:var(--maroon);transform:translateY(-2px);}
+.pf-hd{padding:22px;background:var(--maroon);display:flex;align-items:center;gap:12px;}
+.pf-ico{width:44px;height:44px;border-radius:var(--r);background:rgba(253,184,19,.2);display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(253,184,19,.3);}
+.pf-hd h3{font-size:14px;font-weight:700;color:white;}
+.pf-hd p{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.pf-body{padding:16px 18px;}
+.pf-feat{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:3px 0;}
+.pf-feat::before{content:'✓';color:var(--maroon);font-weight:700;}
+.pf-foot{padding:10px 18px;border-top:1px solid var(--border);background:var(--off);}
+.pf-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--maroon);color:white;border:none;padding:8px 16px;border-radius:var(--r);font-size:12px;font-weight:700;width:100%;cursor:pointer;font-family:'Open Sans',sans-serif;transition:background .2s;}
+.pf-btn:hover{background:var(--maroon-dark);}
+
+/* ANNOUNCEMENT - landing */
+.ann-list .ann-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+.ann-list .ann-item:last-child{border-bottom:none;}
+.ann-datebox{width:50px;height:50px;background:var(--maroon);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:white;}
+.ann-datebox .mth{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:1px;}
+.ann-datebox .dy{font-size:21px;font-weight:700;line-height:1;}
+.ann-info .ac{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--gold-dark);letter-spacing:1px;}
+.ann-info .at{font-size:13px;font-weight:700;color:var(--text);margin:3px 0;line-height:1.4;}
+.ann-info .ap{font-size:12px;color:var(--muted);}
+
+.l2col{display:grid;grid-template-columns:1.8fr 1fr;gap:32px;}
+
+/* FOOTER */
+.site-footer{background:var(--maroon-dark);color:rgba(255,255,255,.72);padding:40px 0 18px;}
+.ft-inner{max-width:1200px;margin:0 auto;padding:0 24px;}
+.ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:28px;margin-bottom:28px;}
+.ft-seal{width:42px;height:42px;border-radius:50%;background:var(--maroon);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Merriweather',serif;font-size:13px;font-weight:900;color:var(--gold);flex-shrink:0;}
+.ft-brand{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.ft-org{font-size:13px;font-weight:700;color:white;}
+.ft-addr{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px;line-height:1.6;}
+.ft-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:10px;}
+.ft-link{display:block;font-size:12px;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:5px;}
+.ft-link:hover{color:var(--gold);}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.35);}
+
+/* LOGIN */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.open{display:flex;}
+.login-card{background:white;max-width:420px;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 48px rgba(0,0,0,.28);animation:mIn .25s ease;}
+@keyframes mIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.lc-hd{background:var(--maroon);padding:28px 28px 22px;text-align:center;}
+.lc-seal{width:64px;height:64px;border-radius:50%;background:rgba(253,184,19,.15);border:2px solid rgba(253,184,19,.5);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;}
+.lc-hd h2{font-family:'Merriweather',serif;font-size:18px;font-weight:700;color:white;}
+.lc-hd p{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px;}
+.lc-body{padding:24px 28px 28px;}
+.lc-hint{background:rgba(128,0,0,.05);border-left:3px solid var(--maroon);padding:9px 13px;margin-bottom:18px;border-radius:0 var(--r) var(--r) 0;font-size:12px;color:var(--muted);line-height:1.6;}
+.lf{margin-bottom:13px;}
+.lf label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:5px;}
+.lf input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'Open Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.lf input:focus{border-color:var(--maroon);}
+.lbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:var(--r);border:none;font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px;}
+.lbtn.primary{background:var(--maroon);color:white;}
+.lbtn.primary:hover{background:var(--maroon-dark);}
+.lbtn.outline{background:white;color:var(--maroon);border:1.5px solid var(--maroon);margin-top:8px;font-size:13px;padding:8px;}
+.lbtn.outline:hover{background:var(--maroon);color:white;}
+
+/* CRUD MODAL */
+.crud-modal{background:white;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;border-radius:var(--r);box-shadow:0 8px 48px rgba(0,0,0,.25);animation:mIn .25s ease;}
+.cm-hd{background:var(--maroon);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.cm-hd h3{font-size:14px;font-weight:700;color:white;}
+.cm-x{width:28px;height:28px;border:none;background:rgba(255,255,255,.15);color:white;border-radius:var(--r);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.cm-x:hover{background:rgba(255,255,255,.3);}
+.cm-body{padding:20px 22px;}
+.cm-foot{padding:12px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;background:var(--off);}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
+.fg label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg select,.fg textarea{padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--r);font-family:'Open Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;background:white;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--maroon);}
+.fg textarea{resize:vertical;min-height:80px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.full{grid-column:1/-1;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);border:none;font-family:'Open Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.2px;}
+.btn-primary{background:var(--maroon);color:white;}
+.btn-primary:hover{background:var(--maroon-dark);}
+.btn-outline{background:white;color:var(--maroon);border:1.5px solid var(--maroon);}
+.btn-outline:hover{background:var(--maroon);color:white;}
+.btn-sm{padding:5px 11px;font-size:12px;}
+.btn-success{background:var(--success);color:white;}
+.btn-danger{background:var(--danger);color:white;}
+
+/* TABLE */
+.tbl-card{background:white;border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+.tbl-hd{background:var(--maroon);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.tbl-title{font-size:13px;font-weight:700;color:white;letter-spacing:.2px;}
+.srch{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:var(--r);padding:5px 11px;}
+.srch input{border:none;background:none;outline:none;color:white;font-family:'Open Sans',sans-serif;font-size:12px;min-width:150px;}
+.srch input::placeholder{color:rgba(255,255,255,.5);}
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--off);padding:9px 13px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;border-bottom:2px solid var(--border);}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+tbody tr:hover{background:#fdf8f8;}
+tbody tr:last-child{border-bottom:none;}
+td{padding:10px 13px;font-size:13px;color:var(--text);vertical-align:middle;}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 9px;border-radius:2px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+.badge.pending{background:#fff3e0;color:#e65100;border:1px solid #ffcc80;}
+.badge.approved{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+.badge.rejected{background:#ffebee;color:#c62828;border:1px solid #ef9a9a;}
+.badge.enrolled{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
+.badge.active{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+.badge.inactive{background:#f5f5f5;color:#757575;border:1px solid #e0e0e0;}
+
+/* ACTION BTNS */
+.act-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.ab{padding:3px 8px;border-radius:var(--r);border:1px solid;cursor:pointer;font-size:11px;font-weight:600;font-family:'Open Sans',sans-serif;transition:all .15s;display:flex;align-items:center;gap:3px;}
+.ab.vw{border-color:#90caf9;color:#1565c0;background:#e3f2fd;}
+.ab.vw:hover{background:#1565c0;color:white;border-color:#1565c0;}
+.ab.ed{border-color:#a5d6a7;color:#2e7d32;background:#e8f5e9;}
+.ab.ed:hover{background:#2e7d32;color:white;border-color:#2e7d32;}
+.ab.dl{border-color:#ef9a9a;color:#c62828;background:#ffebee;}
+.ab.dl:hover{background:#c62828;color:white;border-color:#c62828;}
+.ab.ap{border-color:#a5d6a7;color:#2e7d32;background:#e8f5e9;}
+.ab.ap:hover{background:#2e7d32;color:white;}
+.ab.rj{border-color:#ef9a9a;color:#c62828;background:#ffebee;}
+.ab.rj:hover{background:#c62828;color:white;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.sbox{background:white;border:1px solid var(--border);border-top:3px solid var(--maroon);padding:16px 18px;border-radius:var(--r);display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);}
+.sico{width:44px;height:44px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.sico.m{background:rgba(128,0,0,.08);}
+.sico.g{background:rgba(253,184,19,.14);}
+.sico.b{background:rgba(21,101,192,.08);}
+.sico.gr{background:rgba(46,125,50,.08);}
+.snum{font-family:'Merriweather',serif;font-size:24px;font-weight:700;color:var(--maroon);line-height:1;}
+.slbl{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* CARD PANEL */
+.cpanel{background:white;border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;}
+.cp-hd{background:var(--off);padding:11px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cp-hd h3{font-size:13px;font-weight:700;color:var(--maroon);}
+.cp-body{padding:18px 16px;}
+
+/* PROFILE */
+.prof-banner{background:var(--maroon);padding:22px 26px;display:flex;align-items:center;gap:18px;}
+.pav{width:68px;height:68px;border-radius:50%;background:rgba(253,184,19,.18);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Merriweather',serif;font-size:26px;font-weight:900;color:var(--gold);flex-shrink:0;}
+.p-name{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;}
+.p-id{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;}
+.p-role-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(253,184,19,.2);border:1px solid rgba(253,184,19,.35);color:var(--gold);border-radius:2px;padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:7px;}
+
+.i2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.ifield label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);display:block;margin-bottom:3px;}
+.ifield p{font-size:13px;font-weight:600;color:var(--text);padding:7px 10px;background:var(--off);border-radius:var(--r);border:1px solid var(--border);}
+
+/* GRADE PILL */
+.gp{display:inline-block;padding:2px 9px;border-radius:2px;font-size:13px;font-weight:700;}
+.gp.h{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;}
+.gp.g{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
+.gp.p{background:#fff3e0;color:#e65100;border:1px solid #ffcc80;}
+.gp.f{background:#ffebee;color:#c62828;border:1px solid #ef9a9a;}
+
+/* CHART */
+.chart-w{display:flex;align-items:flex-end;gap:6px;height:96px;margin-top:12px;}
+.cb-w{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.cb{width:100%;border-radius:2px 2px 0 0;background:var(--maroon);}
+.cb.g{background:var(--gold);}
+.clbl{font-size:10px;color:var(--muted);}
+
+/* ANN CARD */
+.ann-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow);}
+.ann-chd{background:var(--off);padding:11px 15px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--border);gap:10px;}
+.ann-chd h3{font-size:13px;font-weight:700;color:var(--maroon);line-height:1.3;}
+.ann-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+.ann-cbody{padding:12px 15px;font-size:13px;color:var(--text);line-height:1.7;}
+
+/* APP STATUS */
+.app-status-box{text-align:center;padding:36px 20px;border-bottom:1px solid var(--border);background:white;}
+.asi{font-size:52px;margin-bottom:10px;}
+.asn{font-family:'Merriweather',serif;font-size:17px;font-weight:700;color:var(--maroon);margin-bottom:10px;}
+
+/* EMPTY */
+.empty{text-align:center;padding:44px 20px;color:var(--muted);}
+.ei{font-size:38px;opacity:.3;margin-bottom:10px;}
+
+/* TOAST */
+#toast-c{position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:7px;}
+.toast{background:#333;color:white;padding:11px 16px;border-radius:var(--r);font-size:13px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:9px;animation:tIn .3s ease;min-width:250px;border-left:4px solid #555;}
+.toast.success{background:#1b5e20;border-left-color:#4caf50;}
+.toast.error{background:#b71c1c;border-left-color:#f44336;}
+.toast.info{background:#0d47a1;border-left-color:#2196f3;}
+@keyframes tIn{from{transform:translateX(70px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+@media(max-width:900px){
+  .hero-inner{flex-direction:column;}
+  .hero-left{padding:36px 0;}
+  .hero-right{width:100%;border-left:none;border-top:1px solid rgba(255,255,255,.1);}
+  .pf-grid{grid-template-columns:1fr;}
+  .l2col{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .fr{grid-template-columns:1fr;}
+  .i2col{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .hd-tagline{display:none;}
+  .nav-item span.nl{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LANDING ══════════ -->
+<div id="landing">
+
+  <div class="util-bar">
+    <div class="util-inner">
+      <div class="util-links"><span>📍 Sta. Mesa, Manila 1016</span><a href="#">📞 (02) 8335-1787</a><a href="#">✉️ op@pup.edu.ph</a></div>
+      <div class="util-links"><a href="#">Library</a><a href="#">Research</a><a href="#">Alumni</a><a href="#">Contact</a></div>
+    </div>
+  </div>
+
+  <header style="background:white;border-bottom:3px solid var(--maroon);box-shadow:var(--shadow);">
+    <div class="hd-inner">
+      <div class="hd-brand">
+        <div class="seal-circle"><span>PUP</span></div>
+        <div class="brand-txt">
+          <div class="bn">Polytechnic University of the Philippines</div>
+          <div class="bs">Iisang Diwa — Student Information System</div>
+        </div>
+      </div>
+      <div class="hd-tagline">"The National Polytechnic University"<small>Accessible Quality Education for All</small></div>
+    </div>
+  </header>
+
+  <nav style="background:var(--maroon);border-bottom:4px solid var(--gold);">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:0;align-items:stretch;">
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">🏠 Home</a>
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">🎓 Admission</a>
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">📚 Academics</a>
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">🏫 Campus Life</a>
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">🔬 Research</a>
+      <a class="nav-item" href="#" style="margin-bottom:-4px;text-decoration:none;">📞 Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero-section">
+    <div class="hero-gold-bar"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eye">📋 Academic Year 2024 – 2025</div>
+        <h1 class="hero-title">Welcome to the PUP<br><span class="gold-t">Student Information</span><br>System Portal</h1>
+        <p class="hero-sub">Access academic records, admission status, grades, and university services — through a secure, unified portal for the entire PUP community.</p>
+        <div class="hero-stats">
+          <div class="hs-item"><div class="hn">70K+</div><div class="hl">Students</div></div>
+          <div class="hs-item"><div class="hn">3,000+</div><div class="hl">Faculty & Staff</div></div>
+          <div class="hs-item"><div class="hn">13</div><div class="hl">Colleges</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <h3>🔐 Access Your Portal</h3>
+        <button class="portal-btn" onclick="showLogin('student')">
+          <div class="pb-icon s">🎓</div>
+          <div class="pb-txt"><div class="pt">Student Portal</div><span class="ps">Records, grades & applications</span></div>
+          <div class="pb-arr">›</div>
+        </button>
+        <button class="portal-btn" onclick="showLogin('employee')">
+          <div class="pb-icon e">👔</div>
+          <div class="pb-txt"><div class="pt">Employee Portal</div><span class="ps">Faculty & staff access</span></div>
+          <div class="pb-arr">›</div>
+        </button>
+        <button class="portal-btn" onclick="showLogin('admin')">
+          <div class="pb-icon a">🛡️</div>
+          <div class="pb-txt"><div class="pt">Admin Portal</div><span class="ps">System administration</span></div>
+          <div class="pb-arr">›</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-strip">
+    <div class="gs-inner">
+      <div class="gs-item">📢 Enrollment: Feb 1 – Feb 28, 2025</div>
+      <div class="gs-item">📋 Admissions Open — Apply Now</div>
+      <div class="gs-item">🏆 CHED Center of Excellence</div>
+      <div class="gs-item">🎓 Graduation Ceremony: March 2025</div>
+    </div>
+  </div>
+
+  <!-- LANDING BODY -->
+  <div class="lbody">
+    <div class="lsection">
+      <div class="l2col">
+        <div>
+          <div class="ls-title">🖥️ Portal Services</div>
+          <div class="pf-grid">
+            <div class="pf-card" onclick="showLogin('student')">
+              <div class="pf-hd"><div class="pf-ico">🎓</div><div><h3>Student</h3><p>For enrolled students</p></div></div>
+              <div class="pf-body">
+                <div class="pf-feat">View grades & GWA</div>
+                <div class="pf-feat">Track admission status</div>
+                <div class="pf-feat">Personal profile</div>
+                <div class="pf-feat">University updates</div>
+              </div>
+              <div class="pf-foot"><button class="pf-btn">Log In →</button></div>
+            </div>
+            <div class="pf-card" onclick="showLogin('employee')">
+              <div class="pf-hd"><div class="pf-ico">👔</div><div><h3>Employee</h3><p>Faculty & staff</p></div></div>
+              <div class="pf-body">
+                <div class="pf-feat">Manage student records</div>
+                <div class="pf-feat">Enter & edit grades</div>
+                <div class="pf-feat">Post announcements</div>
+                <div class="pf-feat">View employee profile</div>
+              </div>
+              <div class="pf-foot"><button class="pf-btn">Log In →</button></div>
+            </div>
+            <div class="pf-card" onclick="showLogin('admin')">
+              <div class="pf-hd"><div class="pf-ico">🛡️</div><div><h3>Admin</h3><p>System admin</p></div></div>
+              <div class="pf-body">
+                <div class="pf-feat">Full CRUD access</div>
+                <div class="pf-feat">Admission management</div>
+                <div class="pf-feat">User management</div>
+                <div class="pf-feat">System overview</div>
+              </div>
+              <div class="pf-foot"><button class="pf-btn">Log In →</button></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ls-title">📣 Announcements</div>
+          <div class="ann-list" id="landingAnns"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="ft-inner">
+      <div class="ft-grid">
+        <div>
+          <div class="ft-brand">
+            <div class="ft-seal">PUP</div>
+            <div><div class="ft-org">Polytechnic University of the Philippines</div><div class="ft-addr">Anonas St., Sta. Mesa, Manila 1016<br>Tel: (02) 8335-1787 to 89 | op@pup.edu.ph</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="ft-h">Quick Links</div>
+          <a class="ft-link" href="#">Admissions</a>
+          <a class="ft-link" href="#">Registrar</a>
+          <a class="ft-link" href="#">Library</a>
+          <a class="ft-link" href="#">Research</a>
+          <a class="ft-link" href="#">Alumni Office</a>
+        </div>
+        <div>
+          <div class="ft-h">Resources</div>
+          <a class="ft-link" href="#">Student Handbook</a>
+          <a class="ft-link" href="#">University Calendar</a>
+          <a class="ft-link" href="#">Forms & Documents</a>
+          <a class="ft-link" href="#">Online Services</a>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <div class="ft-copy">© 2025 Polytechnic University of the Philippines. All Rights Reserved.</div>
+        <div class="ft-copy">Privacy Policy | Terms of Use</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div class="modal-ov" id="loginOv">
+  <div class="login-card">
+    <div class="lc-hd">
+      <div class="lc-seal" id="lIcon">🎓</div>
+      <h2 id="lTitle">Student Login</h2>
+      <p>PUP Student Information System</p>
+    </div>
+    <div class="lc-body">
+      <div class="lc-hint" id="lHint"></div>
+      <div class="lf"><label>Username / ID Number</label><input type="text" id="lUser" placeholder="e.g. 2021-01234" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="lf"><label>Password</label><input type="password" id="lPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="lbtn primary" onclick="doLogin()">Sign In to Portal</button>
+      <button class="lbtn outline" onclick="closeLogin()">← Back to Main Page</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+  <div class="util-bar">
+    <div class="util-inner">
+      <span>📍 Polytechnic University of the Philippines — SIS Portal</span>
+      <div class="util-links"><a href="#">Help</a><a href="#">FAQs</a></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="hd-inner">
+      <div class="hd-brand" onclick="logout()">
+        <div class="seal-circle"><span>PUP</span></div>
+        <div class="brand-txt">
+          <div class="bn">Polytechnic University of the Philippines</div>
+          <div class="bs" id="navRoleLabel">Student Information System</div>
+        </div>
+      </div>
+      <div class="user-bar">
+        <div class="user-pill">
+          <div class="uav" id="userAv">U</div>
+          <div><div class="uname" id="userName">User</div><div class="urole" id="userRole">Role</div></div>
+        </div>
+        <button class="btn-lo" onclick="logout()">⬅ Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-inner" id="navLinks"></div>
+  </nav>
+
+  <div class="page-wrap" id="mainContent"></div>
+</div>
+
+<!-- ══════════ CRUD MODAL ══════════ -->
+<div class="modal-ov" id="crudOv">
+  <div class="crud-modal">
+    <div class="cm-hd">
+      <h3 id="crudTitle">Record</h3>
+      <button class="cm-x" onclick="closeCrud()">✕</button>
+    </div>
+    <div class="cm-body" id="crudBody"></div>
+    <div class="cm-foot">
+      <button class="btn btn-outline btn-sm" onclick="closeCrud()">Cancel</button>
+      <button class="btn btn-primary btn-sm" id="crudSaveBtn" onclick="saveCrud()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-c"></div>
+
+<script>
+// ── DB ───────────────────────────────────────
+const DB={get:k=>JSON.parse(localStorage.getItem('pup2_'+k)||'null'),set:(k,v)=>localStorage.setItem('pup2_'+k,JSON.stringify(v)),
+  init(){
+    if(!this.get('s'))this.set('s',SS());
+    if(!this.get('e'))this.set('e',SE());
+    if(!this.get('ap'))this.set('ap',SA());
+    if(!this.get('an'))this.set('an',SAN());
+    if(!this.get('c'))this.set('c',SC());
+    if(!this.get('g'))this.set('g',SG());
+  }
+};
+function SS(){return[
+  {id:'S001',studentNo:'2021-01234',name:'Maria Santos',email:'maria.santos@pup.edu.ph',course:'BS Information Technology',year:'3',status:'enrolled',address:'Sta. Mesa, Manila',phone:'09171234567',password:'student123',dob:'2002-05-10'},
+  {id:'S002',studentNo:'2022-05678',name:'Juan Dela Cruz',email:'juan.delacruz@pup.edu.ph',course:'BS Computer Engineering',year:'2',status:'enrolled',address:'Sampaloc, Manila',phone:'09181234567',password:'student123',dob:'2003-08-15'},
+  {id:'S003',studentNo:'2023-09012',name:'Ana Reyes',email:'ana.reyes@pup.edu.ph',course:'BS Civil Engineering',year:'1',status:'enrolled',address:'Tondo, Manila',phone:'09191234567',password:'student123',dob:'2004-02-20'},
+  {id:'S004',studentNo:'2020-03456',name:'Carlo Bautista',email:'carlo.bautista@pup.edu.ph',course:'BS Mechanical Engineering',year:'4',status:'enrolled',address:'Quiapo, Manila',phone:'09201234567',password:'student123',dob:'2001-11-30'},
+];}
+function SE(){return[
+  {id:'E001',empNo:'EMP-2019-001',name:'Dr. Ramon Cruz',email:'r.cruz@pup.edu.ph',department:'College of Engineering',position:'Professor',status:'active',phone:'09261234567',password:'emp123',dob:'1975-03-12'},
+  {id:'E002',empNo:'EMP-2015-002',name:'Prof. Liza Gomez',email:'l.gomez@pup.edu.ph',department:'College of IT',position:'Associate Professor',status:'active',phone:'09271234567',password:'emp123',dob:'1980-07-22'},
+  {id:'E003',empNo:'EMP-2020-003',name:'Mr. Peter Tan',email:'p.tan@pup.edu.ph',department:'Registrar Office',position:'Administrative Staff',status:'active',phone:'09281234567',password:'emp123',dob:'1988-12-05'},
+];}
+function SA(){return[
+  {id:'A001',appNo:'APP-2025-001',name:'Rosa Mendez',email:'rosa@gmail.com',course:'BS Information Technology',status:'pending',date:'2025-01-10',gwa:'1.75',lrn:'12345678',address:'Caloocan City'},
+  {id:'A002',appNo:'APP-2025-002',name:'Mark Lim',email:'mark@gmail.com',course:'BS Computer Science',status:'approved',date:'2025-01-12',gwa:'1.50',lrn:'23456789',address:'Quezon City'},
+  {id:'A003',appNo:'APP-2025-003',name:'Sophia Torres',email:'sophia@gmail.com',course:'BS Civil Engineering',status:'pending',date:'2025-01-15',gwa:'1.80',lrn:'34567890',address:'Pasig City'},
+  {id:'A004',appNo:'APP-2025-004',name:'Diego Villanueva',email:'diego@gmail.com',course:'BS Mechanical Engineering',status:'rejected',date:'2025-01-18',gwa:'2.50',lrn:'45678901',address:'Marikina City'},
+];}
+function SAN(){return[
+  {id:'AN001',title:'Enrollment Period for 1st Semester 2025-2026',content:'Online enrollment begins February 1, 2025. Please check your assigned schedule in the portal and prepare all enrollment requirements.',date:'2025-01-20',author:'Registrar Office',category:'Enrollment'},
+  {id:'AN002',title:'Application for Graduation — Class 2025',content:'Graduating students must submit their application form to the Registrar\'s Office by March 15, 2025. Clearance must be completed before filing.',date:'2025-01-18',author:'Registrar Office',category:'Graduation'},
+  {id:'AN003',title:'Scholarship Applications Now Open for AY 2025-2026',content:'Financial aid and scholarship programs for AY 2025-2026 are now accepting applications. Visit the OSAS Office for requirements and deadlines.',date:'2025-01-15',author:'OSAS',category:'Scholarship'},
+];}
+function SC(){return[
+  {id:'C001',code:'IT101',name:'Introduction to Computing',units:'3',instructor:'Prof. Liza Gomez',department:'College of IT'},
+  {id:'C002',code:'MATH201',name:'Differential Calculus',units:'3',instructor:'Dr. Ramon Cruz',department:'College of Engineering'},
+  {id:'C003',code:'ENG101',name:'Technical Writing',units:'3',instructor:'Ms. Ana Villanueva',department:'College of Arts'},
+  {id:'C004',code:'CS301',name:'Data Structures & Algorithms',units:'3',instructor:'Prof. Liza Gomez',department:'College of IT'},
+];}
+function SG(){return[
+  {id:'G001',studentId:'S001',studentName:'Maria Santos',course:'IT101',grade:'1.25',semester:'1st',year:'2024-2025'},
+  {id:'G002',studentId:'S001',studentName:'Maria Santos',course:'MATH201',grade:'1.50',semester:'1st',year:'2024-2025'},
+  {id:'G003',studentId:'S001',studentName:'Maria Santos',course:'ENG101',grade:'1.00',semester:'1st',year:'2024-2025'},
+  {id:'G004',studentId:'S002',studentName:'Juan Dela Cruz',course:'CS301',grade:'1.75',semester:'1st',year:'2024-2025'},
+  {id:'G005',studentId:'S002',studentName:'Juan Dela Cruz',course:'MATH201',grade:'2.00',semester:'1st',year:'2024-2025'},
+];}
+
+// ── AUTH ──────────────────────────────────────
+let cUser=null,cRole=null,cSec=null,crdMode=null,crdTbl=null,crdId=null,lRole=null;
+
+function getCreds(role){
+  if(role==='student')return(DB.get('s')||[]).map(s=>({username:s.studentNo,password:s.password,name:s.name,id:s.id,role:'student'}));
+  if(role==='employee')return(DB.get('e')||[]).map(e=>({username:e.empNo,password:e.password,name:e.name,id:e.id,role:'employee'}));
+  if(role==='admin')return[{username:'admin',password:'admin123',name:'System Administrator',id:'ADMIN',role:'admin'}];
+  return[];
+}
+function showLogin(role){
+  lRole=role;
+  const hints={student:'💡 Username: Student Number (e.g. 2021-01234) | Password: student123',employee:'💡 Username: Employee No. (e.g. EMP-2019-001) | Password: emp123',admin:'💡 Username: admin | Password: admin123'};
+  const icons={student:'🎓',employee:'👔',admin:'🛡️'};
+  const titles={student:'Student Login',employee:'Employee Login',admin:'Admin Login'};
+  document.getElementById('lIcon').textContent=icons[role];
+  document.getElementById('lTitle').textContent=titles[role];
+  document.getElementById('lHint').textContent=hints[role];
+  document.getElementById('lUser').value='';
+  document.getElementById('lPass').value='';
+  document.getElementById('loginOv').classList.add('open');
+  setTimeout(()=>document.getElementById('lUser').focus(),80);
+}
+function closeLogin(){document.getElementById('loginOv').classList.remove('open');}
+function doLogin(){
+  const u=document.getElementById('lUser').value.trim();
+  const p=document.getElementById('lPass').value.trim();
+  const found=getCreds(lRole).find(c=>c.username===u&&c.password===p);
+  if(!found){toast('Invalid credentials. Please try again.','error');return;}
+  cUser=found;cRole=lRole;
+  closeLogin();
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='block';
+  setupApp();
+  toast('Welcome, '+found.name.split(' ')[0]+'! You are now logged in.','success');
+}
+function logout(){
+  cUser=null;cRole=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('landing').style.display='block';
+  toast('You have been logged out.','info');
+}
+
+// ── APP SETUP ─────────────────────────────────
+function setupApp(){
+  const n=cUser.name;
+  document.getElementById('userName').textContent=n;
+  document.getElementById('userAv').textContent=n.charAt(0);
+  document.getElementById('userRole').textContent=cRole.toUpperCase()+' PORTAL';
+  document.getElementById('navRoleLabel').textContent=cRole.charAt(0).toUpperCase()+cRole.slice(1)+' Information System';
+  const nl=document.getElementById('navLinks');nl.innerHTML='';
+  const navs={
+    admin:[{id:'dashboard',i:'📊',l:'Dashboard'},{id:'students',i:'🎓',l:'Students'},{id:'employees',i:'👔',l:'Employees'},{id:'applications',i:'📋',l:'Admissions'},{id:'courses',i:'📚',l:'Courses'},{id:'grades',i:'📝',l:'Grades'},{id:'announcements',i:'📣',l:'Announcements'}],
+    employee:[{id:'emp_dash',i:'📊',l:'Dashboard'},{id:'my_profile',i:'👤',l:'My Profile'},{id:'students',i:'🎓',l:'Students'},{id:'grades',i:'📝',l:'Grades'},{id:'announcements',i:'📣',l:'Announcements'}],
+    student:[{id:'stu_dash',i:'📊',l:'Dashboard'},{id:'my_profile',i:'👤',l:'My Profile'},{id:'my_grades',i:'📝',l:'My Grades'},{id:'my_app',i:'📋',l:'Application'},{id:'announcements',i:'📣',l:'Announcements'}],
+  };
+  (navs[cRole]||[]).forEach(item=>{
+    const b=document.createElement('button');
+    b.className='nav-item';b.dataset.sid=item.id;
+    b.innerHTML=`<span>${item.i}</span><span class="nl">${item.l}</span>`;
+    b.onclick=()=>showSec(item.id);nl.appendChild(b);
+  });
+  const defs={admin:'dashboard',employee:'emp_dash',student:'stu_dash'};
+  showSec(defs[cRole]);
+}
+function setNav(id){document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.sid===id));}
+
+// ── SECTION ROUTER ────────────────────────────
+function showSec(id){
+  cSec=id;setNav(id);
+  const R={dashboard:rDash,students:rStudents,employees:rEmployees,applications:rApps,courses:rCourses,grades:rGrades,announcements:rAnn,emp_dash:rEmpDash,my_profile:rProfile,stu_dash:rStuDash,my_grades:rMyGrades,my_app:rMyApp};
+  document.getElementById('mainContent').innerHTML=R[id]?R[id]():'<div class="empty"><div class="ei">🚧</div><p>Coming soon</p></div>';
+}
+
+// ── RENDERERS ─────────────────────────────────
+function rDash(){
+  const st=DB.get('s')||[],em=DB.get('e')||[],ap=DB.get('ap')||[],an=DB.get('an')||[];
+  const pend=ap.filter(a=>a.status==='pending').length;
+  const months=['Jan','Feb','Mar','Apr','May','Jun'],vals=[12,18,25,30,22,35];
+  const bars=months.map((m,i)=>`<div class="cb-w"><div class="cb" style="height:${(vals[i]/35*86).toFixed(0)}px"></div><div class="clbl">${m}</div></div>`).join('');
+  return `
+  <div class="pg-head"><div><h1>System Dashboard</h1><div class="pg-crumb">Home › <span>Admin Dashboard</span></div></div></div>
+  <div class="stats-row">
+    <div class="sbox"><div class="sico m">🎓</div><div><div class="snum">${st.length}</div><div class="slbl">Enrolled Students</div></div></div>
+    <div class="sbox"><div class="sico g">👔</div><div><div class="snum">${em.length}</div><div class="slbl">Employees</div></div></div>
+    <div class="sbox"><div class="sico b">📋</div><div><div class="snum">${pend}</div><div class="slbl">Pending Applications</div></div></div>
+    <div class="sbox"><div class="sico gr">📣</div><div><div class="snum">${an.length}</div><div class="slbl">Announcements</div></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="cpanel"><div class="cp-hd"><h3>📊 Admissions Overview — 2024</h3></div><div class="cp-body"><div style="font-size:11px;color:var(--muted)">Applications per month</div><div class="chart-w">${bars}</div></div></div>
+    <div class="cpanel"><div class="cp-hd"><h3>📣 Latest Announcements</h3></div><div style="padding:0 16px">
+      ${an.slice(0,3).map(a=>`<div style="padding:11px 0;border-bottom:1px solid var(--border);display:flex;gap:9px"><div style="width:6px;height:6px;border-radius:50%;background:var(--maroon);margin-top:6px;flex-shrink:0"></div><div><div style="font-size:13px;font-weight:600">${a.title}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${a.category} · ${a.date}</div></div></div>`).join('')}
+    </div></div>
+  </div>`;}
+
+function rStudents(f=''){
+  let d=DB.get('s')||[];if(f)d=d.filter(s=>s.name.toLowerCase().includes(f)||s.studentNo.includes(f)||s.course.toLowerCase().includes(f));
+  const rows=d.length?d.map(s=>`<tr><td><strong>${s.studentNo}</strong></td><td>${s.name}</td><td>${s.course}</td><td>Year ${s.year}</td><td><span class="badge ${s.status}">${s.status}</span></td><td>${s.email}</td><td><div class="act-btns"><button class="ab vw" onclick='vRec("s","${s.id}")'>👁 View</button><button class="ab ed" onclick='openC("s","edit","${s.id}")'>✏ Edit</button>${cRole==='admin'?`<button class="ab dl" onclick='delR("s","${s.id}")'>🗑</button>`:''}</div></td></tr>`).join(''):`<tr><td colspan="7"><div class="empty"><div class="ei">🎓</div><p>No students found</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>Student Records</h1><div class="pg-crumb">Home › <span>Students</span></div></div>${cRole==='admin'?`<button class="btn btn-primary" onclick='openC("s","add")'>+ Add Student</button>`:''}</div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">🎓 Students — ${d.length} record(s)</span><div class="srch">🔍 <input type="text" placeholder="Search name, ID, course..." oninput="refSec('students',this.value)"></div></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Student No.</th><th>Full Name</th><th>Course</th><th>Year</th><th>Status</th><th>Email</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}
+
+function rEmployees(f=''){
+  let d=DB.get('e')||[];if(f)d=d.filter(e=>e.name.toLowerCase().includes(f)||e.department.toLowerCase().includes(f));
+  const rows=d.length?d.map(e=>`<tr><td><strong>${e.empNo}</strong></td><td>${e.name}</td><td>${e.position}</td><td>${e.department}</td><td><span class="badge ${e.status}">${e.status}</span></td><td>${e.email}</td><td><div class="act-btns"><button class="ab vw" onclick='vRec("e","${e.id}")'>👁 View</button><button class="ab ed" onclick='openC("e","edit","${e.id}")'>✏ Edit</button><button class="ab dl" onclick='delR("e","${e.id}")'>🗑</button></div></td></tr>`).join(''):`<tr><td colspan="7"><div class="empty"><div class="ei">👔</div><p>No employees found</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>Employee Records</h1><div class="pg-crumb">Home › <span>Employees</span></div></div><button class="btn btn-primary" onclick='openC("e","add")'>+ Add Employee</button></div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">👔 Employees — ${d.length} record(s)</span><div class="srch">🔍 <input type="text" placeholder="Search name or dept..." oninput="refSec('employees',this.value)"></div></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Employee No.</th><th>Full Name</th><th>Position</th><th>Department</th><th>Status</th><th>Email</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}
+
+function rApps(f=''){
+  let d=DB.get('ap')||[];if(f)d=d.filter(a=>a.name.toLowerCase().includes(f)||a.appNo.includes(f));
+  const all=DB.get('ap')||[];
+  const rows=d.length?d.map(a=>`<tr><td><strong>${a.appNo}</strong></td><td>${a.name}</td><td>${a.course}</td><td>${a.gwa}</td><td><span class="badge ${a.status}">${a.status}</span></td><td>${a.date}</td><td><div class="act-btns">${cRole==='admin'&&a.status==='pending'?`<button class="ab ap" onclick='setAS("${a.id}","approved")'>✔ Approve</button><button class="ab rj" onclick='setAS("${a.id}","rejected")'>✖ Reject</button>`:''}<button class="ab ed" onclick='openC("ap","edit","${a.id}")'>✏ Edit</button><button class="ab dl" onclick='delR("ap","${a.id}")'>🗑</button></div></td></tr>`).join(''):`<tr><td colspan="7"><div class="empty"><div class="ei">📋</div><p>No applications</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>Admission Applications</h1><div class="pg-crumb">Home › <span>Admissions</span></div></div><button class="btn btn-primary" onclick='openC("ap","add")'>+ New Application</button></div>
+  <div class="stats-row" style="grid-template-columns:repeat(4,1fr)">
+    ${['pending','approved','rejected'].map(s=>`<div class="sbox"><div><div class="snum" style="font-size:22px">${all.filter(a=>a.status===s).length}</div><div class="slbl">${s.charAt(0).toUpperCase()+s.slice(1)}</div></div></div>`).join('')}
+    <div class="sbox"><div><div class="snum" style="font-size:22px">${all.length}</div><div class="slbl">Total</div></div></div>
+  </div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">📋 Applications — ${d.length} record(s)</span><div class="srch">🔍 <input type="text" placeholder="Search applicant..." oninput="refSec('applications',this.value)"></div></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>App No.</th><th>Full Name</th><th>Course Applied</th><th>GWA</th><th>Status</th><th>Date Filed</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}
+
+function setAS(id,status){
+  const arr=DB.get('ap');const i=arr.findIndex(a=>a.id===id);
+  if(i>-1){arr[i].status=status;DB.set('ap',arr);}
+  toast('Application '+status+'.', status==='approved'?'success':'error');
+  showSec('applications');
+}
+
+function rCourses(){
+  const d=DB.get('c')||[];
+  const rows=d.length?d.map(c=>`<tr><td><strong>${c.code}</strong></td><td>${c.name}</td><td style="text-align:center">${c.units}</td><td>${c.instructor}</td><td>${c.department}</td><td><div class="act-btns"><button class="ab ed" onclick='openC("c","edit","${c.id}")'>✏ Edit</button><button class="ab dl" onclick='delR("c","${c.id}")'>🗑</button></div></td></tr>`).join(''):`<tr><td colspan="6"><div class="empty"><div class="ei">📚</div><p>No courses</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>Course Catalog</h1><div class="pg-crumb">Home › <span>Courses</span></div></div><button class="btn btn-primary" onclick='openC("c","add")'>+ Add Course</button></div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">📚 Courses — ${d.length} record(s)</span></div>
+  <table><thead><tr><th>Course Code</th><th>Course Name</th><th>Units</th><th>Instructor</th><th>Department</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;}
+
+function rGrades(){
+  const d=DB.get('g')||[];
+  const rows=d.length?d.map(g=>{const gf=parseFloat(g.grade);const cl=gf<=1.5?'h':gf<=2?'g':gf<=3?'p':'f';return`<tr><td>${g.studentName}</td><td>${g.course}</td><td><span class="gp ${cl}">${g.grade}</span></td><td>${g.semester} Sem</td><td>${g.year}</td><td><div class="act-btns"><button class="ab ed" onclick='openC("g","edit","${g.id}")'>✏ Edit</button><button class="ab dl" onclick='delR("g","${g.id}")'>🗑</button></div></td></tr>`}).join(''):`<tr><td colspan="6"><div class="empty"><div class="ei">📝</div><p>No grades</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>Grade Records</h1><div class="pg-crumb">Home › <span>Grades</span></div></div><button class="btn btn-primary" onclick='openC("g","add")'>+ Add Grade</button></div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">📝 Grades — ${d.length} record(s)</span></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Semester</th><th>School Year</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}
+
+function rAnn(){
+  const d=DB.get('an')||[];const ce=cRole==='admin'||cRole==='employee';
+  return `<div class="pg-head"><div><h1>Announcements</h1><div class="pg-crumb">Home › <span>Announcements</span></div></div>${ce?`<button class="btn btn-primary" onclick='openC("an","add")'>+ Post Announcement</button>`:''}</div>
+  ${d.length?d.map(a=>`<div class="ann-card"><div class="ann-chd"><div><h3>${a.title}</h3><div class="ann-meta">📅 ${a.date} &nbsp;|&nbsp; 🏷️ ${a.category} &nbsp;|&nbsp; ✍️ ${a.author}</div></div>${ce?`<div class="act-btns" style="flex-shrink:0"><button class="ab ed" onclick='openC("an","edit","${a.id}")'>✏ Edit</button><button class="ab dl" onclick='delR("an","${a.id}")'>🗑</button></div>`:''}</div><div class="ann-cbody">${a.content}</div></div>`).join(''):`<div class="empty"><div class="ei">📣</div><p>No announcements.</p></div>`}`;}
+
+function rEmpDash(){
+  const st=DB.get('s')||[],gr=DB.get('g')||[],an=DB.get('an')||[];
+  const emp=(DB.get('e')||[]).find(e=>e.id===cUser.id);
+  return `<div class="pg-head"><div><h1>Employee Dashboard</h1><div class="pg-crumb">Home › <span>Dashboard</span></div></div></div>
+  <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="sbox"><div class="sico m">🎓</div><div><div class="snum">${st.length}</div><div class="slbl">Total Students</div></div></div>
+    <div class="sbox"><div class="sico b">📝</div><div><div class="snum">${gr.length}</div><div class="slbl">Grade Records</div></div></div>
+    <div class="sbox"><div class="sico g">📣</div><div><div class="snum">${an.length}</div><div class="slbl">Announcements</div></div></div>
+  </div>
+  <div class="cpanel"><div class="cp-hd"><h3>👤 My Information</h3></div><div class="cp-body">
+    ${emp?`<div class="i2col">
+      <div class="ifield"><label>Employee No.</label><p>${emp.empNo}</p></div>
+      <div class="ifield"><label>Department</label><p>${emp.department}</p></div>
+      <div class="ifield"><label>Position</label><p>${emp.position}</p></div>
+      <div class="ifield"><label>Email</label><p>${emp.email}</p></div>
+    </div>`:'<p style="color:var(--muted)">No profile data.</p>'}
+  </div></div>
+  <div class="cpanel"><div class="cp-hd"><h3>📣 Recent Announcements</h3></div><div style="padding:0 16px">
+    ${an.slice(0,3).map(a=>`<div style="padding:11px 0;border-bottom:1px solid var(--border)"><strong style="font-size:13px">${a.title}</strong><div style="font-size:11px;color:var(--muted);margin-top:3px">${a.category} · ${a.date}</div></div>`).join('')}
+  </div></div>`;}
+
+function rStuDash(){
+  const sid=cUser.id;
+  const myG=(DB.get('g')||[]).filter(g=>g.studentId===sid);
+  const stu=(DB.get('s')||[]).find(s=>s.id===sid);
+  const avg=myG.length?(myG.reduce((s,g)=>s+parseFloat(g.grade),0)/myG.length).toFixed(2):'—';
+  const stand=parseFloat(avg)<=1.5?'Latin Honors':parseFloat(avg)<=2?'Very Good':parseFloat(avg)<=3?'Good':'—';
+  const an=DB.get('an')||[];
+  return `<div class="pg-head"><div><h1>Student Dashboard</h1><div class="pg-crumb">Home › <span>Dashboard</span></div></div></div>
+  <div class="cpanel" style="margin-bottom:20px"><div class="prof-banner"><div class="pav">${cUser.name.charAt(0)}</div><div><div class="p-name">${cUser.name}</div><div class="p-id">${stu?stu.studentNo:''}</div><div class="p-role-tag">🎓 ${stu?stu.course+' — Year '+stu.year:'Student'}</div></div></div></div>
+  <div class="stats-row">
+    <div class="sbox"><div class="sico m">📚</div><div><div class="snum">${myG.length}</div><div class="slbl">Subjects</div></div></div>
+    <div class="sbox"><div class="sico g">⭐</div><div><div class="snum">${avg}</div><div class="slbl">GWA</div></div></div>
+    <div class="sbox"><div class="sico b">🏆</div><div><div class="snum" style="font-size:16px">${stand}</div><div class="slbl">Standing</div></div></div>
+    <div class="sbox"><div class="sico gr">✅</div><div><div class="snum" style="font-size:16px">${stu?stu.status:'—'}</div><div class="slbl">Status</div></div></div>
+  </div>
+  <div class="cpanel"><div class="cp-hd"><h3>📣 University Announcements</h3></div><div style="padding:0 16px">
+    ${an.map(a=>`<div style="padding:13px 0;border-bottom:1px solid var(--border);display:flex;gap:10px"><div style="width:7px;height:7px;border-radius:50%;background:var(--maroon);margin-top:5px;flex-shrink:0"></div><div><div style="font-size:13px;font-weight:700">${a.title}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${a.category} · ${a.date}</div><div style="font-size:12px;color:var(--text);margin-top:5px;line-height:1.6">${a.content.slice(0,100)}…</div></div></div>`).join('')}
+  </div></div>`;}
+
+function rProfile(){
+  const sid=cUser.id;
+  let rec,fields;
+  if(cRole==='student'){
+    rec=(DB.get('s')||[]).find(s=>s.id===sid);
+    fields=rec?[['Student Number',rec.studentNo],['Full Name',rec.name],['Email',rec.email],['Course',rec.course],['Year Level','Year '+rec.year],['Status',rec.status],['Contact',rec.phone],['Date of Birth',rec.dob],['Address',rec.address]]:[];
+  }else{
+    rec=(DB.get('e')||[]).find(e=>e.id===sid);
+    fields=rec?[['Employee No.',rec.empNo],['Full Name',rec.name],['Email',rec.email],['Department',rec.department],['Position',rec.position],['Status',rec.status],['Contact',rec.phone],['Date of Birth',rec.dob]]:[];
+  }
+  const tbl=cRole==='student'?'s':'e';
+  return `<div class="pg-head"><div><h1>My Profile</h1><div class="pg-crumb">Home › <span>My Profile</span></div></div><button class="btn btn-outline" onclick='openC("${tbl}","edit","${sid}")'>✏️ Edit Profile</button></div>
+  <div class="cpanel"><div class="prof-banner"><div class="pav">${cUser.name.charAt(0)}</div><div><div class="p-name">${rec?rec.name:cUser.name}</div><div class="p-id">${rec?(rec.studentNo||rec.empNo):''}</div><div class="p-role-tag">${cRole==='student'?'🎓 Student':'👔 Employee'}</div></div></div>
+  <div class="cp-body"><div class="i2col">${fields.map(([l,v])=>`<div class="ifield"><label>${l}</label><p>${v||'—'}</p></div>`).join('')}</div></div></div>`;}
+
+function rMyGrades(){
+  const sid=cUser.id;const gr=(DB.get('g')||[]).filter(g=>g.studentId===sid);
+  const avg=gr.length?(gr.reduce((s,g)=>s+parseFloat(g.grade),0)/gr.length).toFixed(2):null;
+  const rows=gr.length?gr.map(g=>{const gf=parseFloat(g.grade);const cl=gf<=1.5?'h':gf<=2?'g':gf<=3?'p':'f';return`<tr><td><strong>${g.course}</strong></td><td><span class="gp ${cl}">${g.grade}</span></td><td>${g.semester} Semester</td><td>${g.year}</td></tr>`}).join(''):`<tr><td colspan="4"><div class="empty"><div class="ei">📝</div><p>No grades recorded.</p></div></td></tr>`;
+  return `<div class="pg-head"><div><h1>My Grades</h1><div class="pg-crumb">Home › <span>My Grades</span></div></div></div>
+  <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="sbox"><div class="sico m">📚</div><div><div class="snum">${gr.length}</div><div class="slbl">Subjects</div></div></div>
+    <div class="sbox"><div class="sico g">⭐</div><div><div class="snum">${avg||'—'}</div><div class="slbl">GWA</div></div></div>
+    <div class="sbox"><div class="sico b">🏆</div><div><div class="snum" style="font-size:16px">${avg?parseFloat(avg)<=1.5?'Latin Honors':parseFloat(avg)<=2?'Very Good':'Good':'—'}</div><div class="slbl">Academic Standing</div></div></div>
+  </div>
+  <div class="tbl-card"><div class="tbl-hd"><span class="tbl-title">📝 Grade Transcript</span></div>
+  <table><thead><tr><th>Subject / Course Code</th><th>Final Grade</th><th>Semester</th><th>School Year</th></tr></thead><tbody>${rows}</tbody></table></div>`;}
+
+function rMyApp(){
+  const stu=(DB.get('s')||[]).find(s=>s.id===cUser.id);
+  const app=(DB.get('ap')||[]).find(a=>a.name===stu?.name||a.email===stu?.email);
+  if(!app)return `<div class="pg-head"><div><h1>My Application</h1><div class="pg-crumb">Home › <span>Application</span></div></div></div>
+  <div class="cpanel"><div class="app-status-box"><div class="asi">✅</div><div class="asn">Enrollment Confirmed</div><span class="badge enrolled" style="font-size:13px;padding:5px 16px">ENROLLED</span><p style="font-size:13px;color:var(--muted);margin-top:14px">You are currently enrolled. No pending application on file.</p></div></div>`;
+  const icons={pending:'⏳',approved:'✅',rejected:'❌'};
+  return `<div class="pg-head"><div><h1>My Application</h1><div class="pg-crumb">Home › <span>Application Status</span></div></div></div>
+  <div class="cpanel"><div class="app-status-box"><div class="asi">${icons[app.status]}</div><div class="asn">${app.appNo}</div><span class="badge ${app.status}" style="font-size:12px;padding:5px 16px">${app.status.toUpperCase()}</span></div>
+  <div class="cp-body"><div class="i2col">${[['Full Name',app.name],['Course Applied',app.course],['GWA',app.gwa],['Date Filed',app.date],['Email',app.email],['LRN',app.lrn],['Address',app.address]].map(([l,v])=>`<div class="ifield"><label>${l}</label><p>${v||'—'}</p></div>`).join('')}</div></div></div>`;}
+
+// ── CRUD FORMS ────────────────────────────────
+const FORMS={
+  s:(d={})=>`
+    <div class="fr"><div class="fg"><label>Student Number</label><input id="f_studentNo" value="${d.studentNo||''}" placeholder="2024-00000"></div><div class="fg"><label>Full Name</label><input id="f_name" value="${d.name||''}" placeholder="Full name"></div></div>
+    <div class="fr"><div class="fg"><label>Email</label><input id="f_email" type="email" value="${d.email||''}" placeholder="student@pup.edu.ph"></div><div class="fg"><label>Phone</label><input id="f_phone" value="${d.phone||''}" placeholder="09171234567"></div></div>
+    <div class="fr"><div class="fg"><label>Course</label><select id="f_course">${['BS Information Technology','BS Computer Science','BS Computer Engineering','BS Civil Engineering','BS Mechanical Engineering','BS Electrical Engineering','BS Accountancy'].map(c=>`<option ${(d.course||'')==c?'selected':''}>${c}</option>`).join('')}</select></div><div class="fg"><label>Year Level</label><select id="f_year">${[1,2,3,4].map(y=>`<option value="${y}" ${(d.year||'')==String(y)?'selected':''}>${y}</option>`).join('')}</select></div></div>
+    <div class="fr"><div class="fg"><label>Status</label><select id="f_status">${['enrolled','inactive'].map(s=>`<option ${(d.status||'')==s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Date of Birth</label><input id="f_dob" type="date" value="${d.dob||''}"></div></div>
+    <div class="fg"><label>Home Address</label><input id="f_address" value="${d.address||''}" placeholder="Complete address"></div>
+    <div class="fg"><label>Login Password</label><input id="f_password" type="password" value="${d.password||''}" placeholder="Set login password"></div>`,
+
+  e:(d={})=>`
+    <div class="fr"><div class="fg"><label>Employee No.</label><input id="f_empNo" value="${d.empNo||''}" placeholder="EMP-2024-001"></div><div class="fg"><label>Full Name</label><input id="f_name" value="${d.name||''}" placeholder="Full name"></div></div>
+    <div class="fr"><div class="fg"><label>Email</label><input id="f_email" type="email" value="${d.email||''}" placeholder="emp@pup.edu.ph"></div><div class="fg"><label>Phone</label><input id="f_phone" value="${d.phone||''}" placeholder="09261234567"></div></div>
+    <div class="fr"><div class="fg"><label>Department</label><select id="f_department">${['College of IT','College of Engineering','College of Arts','Registrar Office','OSAS','Human Resources','Finance Office'].map(d2=>`<option ${(d.department||'')==d2?'selected':''}>${d2}</option>`).join('')}</select></div><div class="fg"><label>Position</label><select id="f_position">${['Professor','Associate Professor','Assistant Professor','Instructor','Administrative Staff','Department Head'].map(p=>`<option ${(d.position||'')==p?'selected':''}>${p}</option>`).join('')}</select></div></div>
+    <div class="fr"><div class="fg"><label>Status</label><select id="f_status">${['active','inactive'].map(s=>`<option ${(d.status||'')==s?'selected':''}>${s}</option>`).join('')}</select></div><div class="fg"><label>Date of Birth</label><input id="f_dob" type="date" value="${d.dob||''}"></div></div>
+    <div class="fg"><label>Login Password</label><input id="f_password" type="password" value="${d.password||''}" placeholder="Set login password"></div>`,
+
+  ap:(d={})=>`
+    <div class="fr"><div class="fg"><label>Full Name</label><input id="f_name" value="${d.name||''}" placeholder="Applicant full name"></div><div class="fg"><label>Email</label><input id="f_email" type="email" value="${d.email||''}" placeholder="email@gmail.com"></div></div>
+    <div class="fr"><div class="fg"><label>Course Applied</label><select id="f_course">${['BS Information Technology','BS Computer Science','BS Civil Engineering','BS Mechanical Engineering','BS Electrical Engineering','BS Accountancy'].map(c=>`<option ${(d.course||'')==c?'selected':''}>${c}</option>`).join('')}</select></div><div class="fg"><label>GWA</label><input id="f_gwa" value="${d.gwa||''}" type="number" step="0.01" min="1" max="5" placeholder="1.50"></div></div>
+    <div class="fr"><div class="fg"><label>LRN Number</label><input id="f_lrn" value="${d.lrn||''}" placeholder="LRN"></div><div class="fg"><label>Status</label><select id="f_status">${['pending','approved','rejected'].map(s=>`<option ${(d.status||'')==s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <div class="fg"><label>Home Address</label><input id="f_address" value="${d.address||''}" placeholder="Complete address"></div>`,
+
+  c:(d={})=>`
+    <div class="fr"><div class="fg"><label>Course Code</label><input id="f_code" value="${d.code||''}" placeholder="IT101"></div><div class="fg"><label>Units</label><input id="f_units" type="number" value="${d.units||3}" min="1" max="6"></div></div>
+    <div class="fg"><label>Course Name</label><input id="f_name" value="${d.name||''}" placeholder="Course title"></div>
+    <div class="fg"><label>Instructor</label><input id="f_instructor" value="${d.instructor||''}" placeholder="Prof. Name"></div>
+    <div class="fg"><label>Department</label><select id="f_department">${['College of IT','College of Engineering','College of Arts','College of Science','College of Business'].map(dep=>`<option ${(d.department||'')==dep?'selected':''}>${dep}</option>`).join('')}</select></div>`,
+
+  g:(d={})=>{const sts=DB.get('s')||[],cs=DB.get('c')||[];return`
+    <div class="fr"><div class="fg"><label>Student</label><select id="f_studentId">${sts.map(s=>`<option value="${s.id}" data-name="${s.name}" ${(d.studentId||'')==s.id?'selected':''}>${s.name} (${s.studentNo})</option>`).join('')}</select></div><div class="fg"><label>Course</label><select id="f_course">${cs.map(c=>`<option ${(d.course||'')==c.code?'selected':''}>${c.code}</option>`).join('')}</select></div></div>
+    <div class="fr"><div class="fg"><label>Final Grade (1.00–5.00)</label><input id="f_grade" type="number" value="${d.grade||''}" step="0.25" min="1" max="5" placeholder="1.50"></div><div class="fg"><label>Semester</label><select id="f_semester">${['1st','2nd','Summer'].map(s=>`<option ${(d.semester||'')==s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+    <div class="fg"><label>School Year</label><input id="f_year" value="${d.year||'2024-2025'}" placeholder="2024-2025"></div>`;},
+
+  an:(d={})=>`
+    <div class="fg"><label>Announcement Title</label><input id="f_title" value="${d.title||''}" placeholder="Title"></div>
+    <div class="fr"><div class="fg"><label>Category</label><select id="f_category">${['Enrollment','Graduation','Scholarship','Academic','General','Events','Administrative'].map(c=>`<option ${(d.category||'')==c?'selected':''}>${c}</option>`).join('')}</select></div><div class="fg"><label>Author / Office</label><input id="f_author" value="${d.author||cUser.name}" placeholder="Office"></div></div>
+    <div class="fg"><label>Date</label><input id="f_date" type="date" value="${d.date||new Date().toISOString().slice(0,10)}"></div>
+    <div class="fg"><label>Content</label><textarea id="f_content" rows="5">${d.content||''}</textarea></div>`,
+};
+
+function openC(tbl,mode,id=null){
+  crdTbl=tbl;crdMode=mode;crdId=id;
+  let data={};
+  if(mode==='edit'&&id){const arr=DB.get(tbl)||[];data=arr.find(r=>r.id===id)||{};}
+  const labels={s:'Student',e:'Employee',ap:'Application',c:'Course',g:'Grade',an:'Announcement'};
+  document.getElementById('crudTitle').textContent=(mode==='edit'?'✏️ Edit ':'➕ Add ')+(labels[tbl]||'Record');
+  document.getElementById('crudBody').innerHTML=(FORMS[tbl]||(() => '<p>No form.</p>'))(data);
+  document.getElementById('crudSaveBtn').style.display='';
+  document.getElementById('crudOv').classList.add('open');
+}
+function closeCrud(){document.getElementById('crudOv').classList.remove('open');}
+
+function saveCrud(){
+  const arr=DB.get(crdTbl)||[];
+  const extract={
+    s:()=>({studentNo:v('f_studentNo'),name:v('f_name'),email:v('f_email'),phone:v('f_phone'),course:v('f_course'),year:v('f_year'),status:v('f_status'),dob:v('f_dob'),address:v('f_address'),password:v('f_password')||'student123'}),
+    e:()=>({empNo:v('f_empNo'),name:v('f_name'),email:v('f_email'),phone:v('f_phone'),department:v('f_department'),position:v('f_position'),status:v('f_status'),dob:v('f_dob'),password:v('f_password')||'emp123'}),
+    ap:()=>({name:v('f_name'),email:v('f_email'),course:v('f_course'),gwa:v('f_gwa'),lrn:v('f_lrn'),status:v('f_status'),address:v('f_address'),date:new Date().toISOString().slice(0,10)}),
+    c:()=>({code:v('f_code'),name:v('f_name'),units:v('f_units'),instructor:v('f_instructor'),department:v('f_department')}),
+    g:()=>{const sel=document.getElementById('f_studentId');const opt=sel?sel.options[sel.selectedIndex]:null;return{studentId:v('f_studentId'),studentName:opt?opt.dataset.name:'',course:v('f_course'),grade:v('f_grade'),semester:v('f_semester'),year:v('f_year')};},
+    an:()=>({title:v('f_title'),category:v('f_category'),author:v('f_author'),date:v('f_date'),content:v('f_content')}),
+  }[crdTbl];
+  if(!extract)return;
+  const data=extract();
+  if(Object.values(data).some(x=>x==='')){toast('Please fill in all required fields.','error');return;}
+  if(crdMode==='add'){
+    const pfx={s:'S',e:'E',ap:'A',c:'C',g:'G',an:'AN'};
+    data.id=(pfx[crdTbl]||'R')+Date.now().toString(36).toUpperCase();
+    if(crdTbl==='ap')data.appNo='APP-'+new Date().getFullYear()+'-'+String(arr.length+1).padStart(3,'0');
+    arr.push(data);toast('Record added successfully!','success');
+  }else{
+    const i=arr.findIndex(r=>r.id===crdId);
+    if(i>-1)arr[i]={...arr[i],...data};
+    toast('Record updated successfully!','success');
+  }
+  DB.set(crdTbl,arr);closeCrud();showSec(cSec);
+}
+
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function delR(tbl,id){if(!confirm('Delete this record? This cannot be undone.'))return;DB.set(tbl,(DB.get(tbl)||[]).filter(r=>r.id!==id));toast('Record deleted.','info');showSec(cSec);}
+function vRec(tbl,id){
+  const r=(DB.get(tbl)||[]).find(x=>x.id===id);if(!r)return;
+  const fields=Object.entries(r).filter(([k])=>!['id','password'].includes(k));
+  document.getElementById('crudTitle').textContent='👁 Record Details';
+  document.getElementById('crudBody').innerHTML=`<div class="i2col">${fields.map(([k,vl])=>`<div class="ifield"><label>${k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}</label><p>${vl||'—'}</p></div>`).join('')}</div>`;
+  document.getElementById('crudSaveBtn').style.display='none';
+  document.getElementById('crudOv').classList.add('open');
+}
+function refSec(sec,filter){
+  const R={students:rStudents,employees:rEmployees,applications:rApps};
+  if(R[sec])document.getElementById('mainContent').innerHTML=R[sec](filter.toLowerCase());
+}
+
+// ── TOAST ─────────────────────────────────────
+function toast(msg,type='info'){
+  const c=document.getElementById('toast-c');
+  const t=document.createElement('div');t.className=`toast ${type}`;t.innerHTML=`<span>${msg}</span>`;
+  c.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400);},3500);
+}
+
+// ── INIT ──────────────────────────────────────
+DB.init();
+// Landing announcements
+(function(){
+  const anns=DB.get('an')||[];
+  const el=document.getElementById('landingAnns');if(!el)return;
+  el.innerHTML=anns.map(a=>{
+    const d=new Date(a.date);const mth=d.toLocaleString('default',{month:'short'}).toUpperCase();const dy=d.getDate();
+    return`<div class="ann-item"><div class="ann-datebox"><div class="mth">${mth}</div><div class="dy">${dy}</div></div><div class="ann-info"><div class="ac">${a.category}</div><div class="at">${a.title}</div><div class="ap">${a.content.slice(0,85)}…</div></div></div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>
